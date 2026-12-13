@@ -20,7 +20,7 @@ describe("chat request", () => {
     expect(chatRequestSchema.safeParse({ ...ok, conversationId: "c1" }).success).toBe(true);
   });
   it("accepts a message at the limit and rejects one over it", () => {
-    expect(MAX_MESSAGE_LENGTH).toBe(2000);
+    expect(MAX_MESSAGE_LENGTH).toBe(1000);
     expect(chatRequestSchema.safeParse({ ...ok, message: "a".repeat(MAX_MESSAGE_LENGTH) }).success).toBe(true);
     expect(chatRequestSchema.safeParse({ ...ok, message: "a".repeat(MAX_MESSAGE_LENGTH + 1) }).success).toBe(false);
   });

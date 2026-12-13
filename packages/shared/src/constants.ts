@@ -2,7 +2,7 @@
 export const MAX_KNOWLEDGE_FILE_BYTES = 10 * 1024 * 1024;
 
 /** Longest chat message a visitor may send, in characters. */
-export const MAX_MESSAGE_LENGTH = 2000;
+export const MAX_MESSAGE_LENGTH = 1000;
 
 export const MAX_PROJECT_NAME_LENGTH = 100;
 export const MAX_KNOWLEDGE_TITLE_LENGTH = 200;
