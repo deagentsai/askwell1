@@ -1,0 +1,12 @@
+{
+  "name": "@askwell/widget",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "esbuild src/index.ts --bundle --minify --format=iife --outfile=dist/widget.js --watch",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --target=es2019 --outfile=dist/widget.js"
+  },
+  "devDependencies": { "esbuild": "^0.25", "jsdom": "^26" }
+}
