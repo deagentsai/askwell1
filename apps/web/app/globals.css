@@ -1,1 +1,135 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens (docs/project.md §13).
+ *
+ * One token set, two themes:
+ * - Light (default): dashboard. Applies at :root.
+ * - Dark: landing. Add data-theme="dark" to any element (e.g. the landing
+ *   page wrapper); it and its children switch to the dark values.
+ *
+ * Components use the Tailwind utilities mapped below (bg-background,
+ * text-foreground, bg-glass, border-glass-border, shadow-glass,
+ * backdrop-blur-glass, rounded-panel, ...), never raw colors.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Colors: black and white only */
+  --aw-background: #fafafa;
+  --aw-foreground: #0a0a0a;
+  --aw-muted: #525252;
+  --aw-border: rgb(0 0 0 / 0.1);
+  --aw-ring: rgb(0 0 0 / 0.4);
+
+  --aw-primary: #0a0a0a;
+  --aw-primary-foreground: #fafafa;
+  --aw-primary-hover: #262626;
+  --aw-secondary: rgb(0 0 0 / 0.04);
+  --aw-secondary-foreground: #0a0a0a;
+  --aw-secondary-hover: rgb(0 0 0 / 0.08);
+
+  /* Glass */
+  --aw-glass: rgb(255 255 255 / 0.6);
+  --aw-glass-border: rgb(0 0 0 / 0.08);
+  --aw-glass-highlight: rgb(255 255 255 / 0.8);
+
+  /* Shadows */
+  --aw-shadow-glass: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --aw-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 40px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --aw-background: #000000;
+  --aw-foreground: #fafafa;
+  --aw-muted: #a3a3a3;
+  --aw-border: rgb(255 255 255 / 0.12);
+  --aw-ring: rgb(255 255 255 / 0.5);
+
+  --aw-primary: #fafafa;
+  --aw-primary-foreground: #0a0a0a;
+  --aw-primary-hover: #e5e5e5;
+  --aw-secondary: rgb(255 255 255 / 0.06);
+  --aw-secondary-foreground: #fafafa;
+  --aw-secondary-hover: rgb(255 255 255 / 0.12);
+
+  --aw-glass: rgb(255 255 255 / 0.06);
+  --aw-glass-border: rgb(255 255 255 / 0.12);
+  --aw-glass-highlight: rgb(255 255 255 / 0.16);
+
+  --aw-shadow-glass: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 32px rgb(0 0 0 / 0.5);
+  --aw-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 48px rgb(0 0 0 / 0.6);
+}
+
+/* Map tokens to Tailwind utilities. Shared by both themes. */
+@theme inline {
+  --color-background: var(--aw-background);
+  --color-foreground: var(--aw-foreground);
+  --color-muted: var(--aw-muted);
+  --color-border: var(--aw-border);
+  --color-ring: var(--aw-ring);
+
+  --color-primary: var(--aw-primary);
+  --color-primary-foreground: var(--aw-primary-foreground);
+  --color-primary-hover: var(--aw-primary-hover);
+  --color-secondary: var(--aw-secondary);
+  --color-secondary-foreground: var(--aw-secondary-foreground);
+  --color-secondary-hover: var(--aw-secondary-hover);
+
+  --color-glass: var(--aw-glass);
+  --color-glass-border: var(--aw-glass-border);
+  --color-glass-highlight: var(--aw-glass-highlight);
+
+  --shadow-glass: var(--aw-shadow-glass);
+  --shadow-raised: var(--aw-shadow-raised);
+}
+
+/* Theme-independent tokens */
+@theme {
+  --radius-control: 0.625rem;
+  --radius-panel: 1rem;
+
+  --blur-glass: 16px;
+  --blur-glass-strong: 32px;
+
+  --animate-fade-up: aw-fade-up 0.5s ease-out both;
+}
+
+@keyframes aw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--aw-background);
+    color: var(--aw-foreground);
+  }
+
+  [data-theme] {
+    background-color: var(--aw-background);
+    color: var(--aw-foreground);
+  }
+}
